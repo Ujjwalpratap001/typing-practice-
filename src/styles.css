@@ -140,3 +140,70 @@ body{background:#080808;color:#d5d5d5}
 .letter.is-error {
   transition: color 140ms ease-out, text-decoration-color 140ms ease-out;
 }
+
+
+/* Typing canvas: soft dark glass, never a bright white input surface */
+.typing-panel {
+  background: linear-gradient(
+    135deg,
+    rgba(30, 32, 35, 0.72),
+    rgba(17, 18, 20, 0.52)
+  ) !important;
+  background-color: rgba(20, 21, 23, 0.58) !important;
+  border: 1px solid rgba(226, 201, 0, 0.14) !important;
+  border-radius: 18px !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.035),
+    0 14px 42px rgba(0, 0, 0, 0.16) !important;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+.typing-panel .typing-text,
+.typing-panel textarea,
+.typing-panel textarea:focus {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+.typing-panel textarea,
+.typing-panel textarea:focus {
+  color: transparent !important;
+  caret-color: transparent !important;
+  border: 0 !important;
+  outline: 0 !important;
+  opacity: 0 !important;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.typing-panel .typing-text {
+  color: #92969e;
+}
+
+.typing-panel .letter.is-correct {
+  color: #f0f1f2;
+}
+
+.typing-panel .letter.is-error {
+  color: #ff7b83;
+  background: rgba(255, 123, 131, 0.10);
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 123, 131, 0.88);
+  text-underline-offset: 6px;
+}
+
+.typing-panel .letter.is-current:before {
+  box-shadow: 0 0 10px rgba(226, 201, 0, 0.72);
+  border-radius: 4px;
+}
+
+/* Keep the pause state consistent with the dark typing canvas */
+.typing-panel .pause-overlay {
+  background: rgba(8, 8, 8, 0.82) !important;
+  color: #e2c900;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
